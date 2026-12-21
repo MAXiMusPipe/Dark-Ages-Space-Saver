@@ -1,26 +1,26 @@
-![Dark Ages Space Saver · 0.1 Alpha · Windows x64 · Steam](docs/header.svg)
+![Dark Ages Space Saver · 0.1 Alpha · Windows x64 · Steam](docs/header.png)
 
-**English** · [Русский](README.ru.md)　|　[Windows EXE](#exe) · [Presets](#modes) · [Startup video](#startup-video) · [Restore](#restore) · [Build](#build)
+**English** · [Русский](README.ru.md)　|　[Quick start](#exe) · [Presets](#modes) · [Startup video](#startup-video) · [Restore](#restore) · [Build](#build)
 
 # Dark Ages Space Saver
 
-[**Explore the source preview**](#build) · [Quick start (EN / RU)](tda/QuickStart.txt)
+Free up disk space in **DOOM: The Dark Ages** by reducing texture detail. On the test installation, the estimated savings were **19.18 GB at 2048 px** and **37.57 GB at 1024 px**. You can also shorten the startup video separately.
 
-Free up disk space in DOOM: The Dark Ages on Windows. Choose how much texture detail to keep and preview the savings before applying changes. Shortening the startup video is optional.
+**0.1 Alpha** · [Browse the source](tda/) · [Quick start (EN / RU)](tda/QuickStart.txt)
+
+This is a source preview. The Windows EXE is not available for download yet.
 
 > [!WARNING]
-> **The app modifies game archives without keeping backups.** Texture detail may decrease, and restoring the originals can require a large download and overwrite mods.
+> **The app replaces game archives without keeping backups.** Fine detail can look softer, especially at 1024 px. Restoring the originals through Steam may download tens of GB and overwrite mods.
 
-![Illustrated Dark Ages Space Saver interface showing the 1024 px preset and an estimated 37.57 GB saved](docs/preview-en.svg)
+![Dark Ages Space Saver showing the 1024 px preset and an estimated 37.57 GB saved](docs/preview-en.png)
 
-*Illustrated preview with estimates for Steam build 27066359.*
+*The screenshot uses sample data for Steam build 27066359.*
 
 <a id="exe"></a>
-## 📦 Run the prebuilt EXE
+## 🚀 Run the prebuilt EXE
 
-The Windows download is pending redistributable UI artwork. These steps apply if you already have the alpha package.
-
-1. Extract `DarkAgesSpaceSaver-0.1-alpha.zip` into its own folder if you already have the alpha package.
+1. If you have the alpha package, extract `DarkAgesSpaceSaver-0.1-alpha.zip` into its own folder.
 2. Close the game and its launcher. Wait for Steam to finish any game update.
 3. Run `DarkAgesSpaceSaver.exe`. The prebuilt EXE uses Windows .NET Framework and requires no .NET SDK. Use **RU / EN** to switch languages.
 4. Check the detected game folder. If needed, click **Find game** and select `DOOMTheDarkAges.exe`.
@@ -40,10 +40,10 @@ To switch back from 1024 px to 2048 px after optimization, [restore the original
 
 ### 💾 Estimated disk usage
 
-| Setting | Before | After |
-| --- | ---: | ---: |
-| 2048 px | 103.92 GB | 84.74 GB |
-| 1024 px | 103.92 GB | 66.35 GB |
+| Setting | Before | After | Saved |
+| --- | ---: | ---: | ---: |
+| 2048 px | 103.92 GB | 84.74 GB | **19.18 GB** |
+| 1024 px | 103.92 GB | 66.35 GB | **37.57 GB** |
 
 Estimates are for Steam build **27066359**. Here 1 GB = 2³⁰ bytes. Actual savings depend on your installation. Texture optimization can reduce fine detail. The 1024 px setting was tested in-game with the original startup video.
 
