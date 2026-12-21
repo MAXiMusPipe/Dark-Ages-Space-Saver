@@ -1,0 +1,130 @@
+Dark Ages Space Saver — Alpha Quick Start
+DOOM: The Dark Ages · Steam · Windows
+
+1. Extract the ZIP and run DarkAgesSpaceSaver.exe. The EXE is standalone.
+2. Close the game and its launcher. The utility scans automatically when
+   it starts. If needed, click Find game and select DOOMTheDarkAges.exe.
+3. Click Verify to check the archive structure without changing any
+   game files.
+4. Choose 2048 px or 1024 px. Try 2048 px first. Click the same option
+   again to clear the selection.
+5. Review the estimate, click Optimize, and confirm the changes.
+
+Shortening the startup video
+
+Under Startup video, select Remove, then click Optimize and confirm.
+To remove only the video, click the active texture portrait again to clear
+the texture selection.
+
+The tool shortens video/start/boot_sequence.bk2 to a single dark frame
+lasting 1/30 second and keeps its ID in gameresources_0_0_2.streamdb.
+It checks the original ID, size, and SHA-256 first. This saves about
+26.17 MiB. The shortened video passed a decoder check. Game launch with
+the shortened video still needs to be tested.
+
+If an earlier alpha deleted the video entry and the game crashes on
+launch, verify the game files through Steam first. This also restores the
+original textures.
+
+Without a Steam manifest, use Find game and select DOOMTheDarkAges.exe.
+Only video shortening is available in this case, and the same checks apply.
+The tool keeps no backup. To restore the original, verify the game files
+through your platform or reinstall the game.
+
+Texture optimization and Steam recovery
+
+The alpha removes larger mip levels from some textures. Fine details may
+be lost, especially at 1024 px. The 1024 px mode was tested successfully
+in-game with the original startup video.
+
+Estimated disk usage for Steam build 27066359:
+  2048 px   103.92 → 84.74 GB
+  1024 px   103.92 → 66.35 GB
+Here 1 GB = 2^30 bytes. Estimates depend on the installation.
+
+The tool processes one archive at a time. It writes a temporary file and
+verifies it before replacing the original. It keeps no backups, so if the
+operation fails, some archives may already have changed. Click Restore via
+Steam and confirm. The utility requests file verification in Steam via
+steam://validate/3017860. To start the check manually, go to Properties →
+Installed Files → Verify integrity of game files. Steam will redownload
+changed files and may overwrite mods.
+
+On a newer build, the tool asks permission to analyze the local tables.
+Only known stream IDs qualify, and only if their sizes match and smaller
+mip levels are present in related archives.
+
+For the curious
+
+One texture can have mip levels spread across several archives. The Dark
+Ages uses a different method to derive stream IDs from texture metadata.
+Both games use streamdb v3 with 16-byte alignment, but the .resources
+formats moved from IDCL 12 to 13 and BIM 21 to 26.
+Format reference: https://github.com/jandk/valen/tree/main/valen-game-darkages
+
+────────────────────────────────────────────────────────────────────
+
+Dark Ages Space Saver — Быстрый старт для альфы
+DOOM: The Dark Ages · Steam · Windows
+
+1. Распакуйте ZIP и запустите DarkAgesSpaceSaver.exe. Это автономный EXE.
+2. Закройте игру и её лаунчер. При запуске утилита сканирует игру
+   автоматически. При необходимости нажмите «Найти игру» и выберите
+   DOOMTheDarkAges.exe.
+3. Нажмите «Проверить», чтобы проверить структуру архивов без изменений
+   файлов игры.
+4. Выберите 2048 px или 1024 px. Начните с 2048 px. Повторное нажатие
+   на тот же вариант снимает выбор.
+5. Проверьте оценку размера, нажмите «Оптимизировать» и подтвердите изменения.
+
+Сокращение заставки при запуске
+
+В строке «Заставка при запуске» выберите «Убрать», затем нажмите
+«Оптимизировать» и подтвердите изменения. Чтобы убрать только ролик,
+щёлкните по активному портрету ещё раз и снимите выбор текстур.
+
+Программа сокращает video/start/boot_sequence.bk2 до одного тёмного
+кадра длительностью 1/30 секунды и сохраняет его идентификатор в
+gameresources_0_0_2.streamdb. Сначала проверяются идентификатор, размер
+и SHA-256 оригинала. Экономия — около 26,17 МиБ. Сокращённый ролик прошёл
+проверку декодером. Запуск игры с ним ещё предстоит проверить.
+
+Если прежняя альфа удалила запись ролика и игра вылетает при запуске,
+сначала проверьте файлы через Steam. Это также восстановит исходные
+текстуры.
+
+Без манифеста Steam нажмите «Найти игру» и выберите DOOMTheDarkAges.exe.
+В этом случае можно только сократить ролик, если он пройдёт те же проверки.
+Резервной копии нет. Чтобы восстановить оригинал, запустите проверку
+файлов средствами вашей платформы или переустановите игру.
+
+Оптимизация текстур и восстановление через Steam
+
+Альфа удаляет крупные mip-уровни у части текстур. Мелкие детали могут
+пропасть, особенно при 1024 px. Режим 1024 px успешно проверен в игре
+с оригинальной заставкой.
+
+Оценка размера для сборки Steam 27066359:
+  2048 px   103,92 → 84,74 ГБ
+  1024 px   103,92 → 66,35 ГБ
+Здесь 1 ГБ = 2^30 байт. Оценка зависит от установки.
+
+Программа обрабатывает архивы по одному. Она записывает временный файл
+и проверяет его перед заменой оригинала. Резервных копий нет. При сбое
+часть архивов уже может быть изменена. Нажмите «Восстановить через Steam»
+и подтвердите действие. Утилита запросит проверку файлов в Steam по адресу
+steam://validate/3017860. Чтобы запустить проверку вручную, откройте в Steam
+«Свойства» → «Установленные файлы» → «Проверить целостность файлов игры».
+Steam заново скачает изменённые файлы и может перезаписать моды.
+
+Для новой сборки программа спросит разрешение на локальный анализ таблиц.
+Обработка затронет только известные идентификаторы блоков с совпавшими
+размерами, если в связанных архивах найдены меньшие mip-уровни.
+
+Для любознательных
+
+У одной текстуры mip-уровни могут лежать в разных архивах. В The Dark Ages
+идентификаторы блоков вычисляются из метаданных текстур по другой формуле.
+Обе игры используют streamdb v3 с выравниванием по 16 байтам. В .resources
+версии форматов поменялись с IDCL 12 до 13 и с BIM 21 до 26.
+Описание форматов: https://github.com/jandk/valen/tree/main/valen-game-darkages

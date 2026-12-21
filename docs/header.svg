@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="224" viewBox="0 0 1000 224" role="img" aria-label="Dark Ages Space Saver. 0.1 Alpha. Steam, Windows x64. Example at 1024 px: 103.92 to 66.35 GB.">
+  <defs>
+    <linearGradient id="shade">
+      <stop stop-color="#0d0e10"/>
+      <stop offset=".72" stop-color="#262529"/>
+      <stop offset="1" stop-color="#19181c"/>
+    </linearGradient>
+    <pattern id="bars" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
+      <rect width="4" height="14" fill="#d8a66a" opacity=".2"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="224" rx="12" fill="url(#shade)"/>
+  <path fill="url(#bars)" d="M950 0h50v224H820Z"/>
+  <path d="M46 50h74v46c0 26-17 43-37 53-20-10-37-27-37-53Z" fill="#2b2523" stroke="#d8a66a" stroke-width="3"/>
+  <path d="M83 70v47m-15-15 15 15 15-15" fill="none" stroke="#d8a66a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#f4f4f2">
+    <text x="147" y="86" font-size="40" font-weight="800" letter-spacing="-1">DARK AGES <tspan fill="#d8a66a">SPACE SAVER</tspan></text>
+    <text x="150" y="122" font-size="17" letter-spacing="1.7" fill="#c5c8cf">DOOM: THE DARK AGES · STEAM · WINDOWS x64</text>
+    <rect x="46" y="160" rx="4" width="124" height="28" fill="#d8a66a"/>
+    <text x="108" y="180" text-anchor="middle" font-weight="700" font-size="16" fill="#17181d">0.1 ALPHA</text>
+    <text x="191" y="180" font-size="16" fill="#c5c8cf">EN / RU · BUILD 27066359</text>
+    <path d="M682 44v134" stroke="#57545b"/>
+    <text x="718" y="69" font-weight="700" font-size="15" letter-spacing="1" fill="#c5c8cf">1024 px · ESTIMATE</text>
+    <text x="716" y="118" font-size="37" font-weight="700" fill="#74e3bc">−36.2%</text>
+    <text x="718" y="153" font-size="19">103.92 → 66.35 GB</text>
+    <text x="718" y="180" font-size="16" fill="#c5c8cf">Steam build 27066359</text>
+  </g>
+</svg>

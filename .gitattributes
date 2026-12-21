@@ -1,0 +1,5 @@
+* text=auto
+*.bin binary
+*.png binary
+*.ico binary
+tda/index-v1-27066359.txt text eol=lf
