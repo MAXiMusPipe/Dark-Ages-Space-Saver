@@ -1,28 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="224" viewBox="0 0 1000 224" role="img" aria-label="Dark Ages Space Saver. 0.1 Alpha. Steam, Windows x64. Example at 1024 px: 103.92 to 66.35 GB.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="224" viewBox="0 0 1000 224" role="img" aria-label="Dark Ages Space Saver, 0.1 Alpha for Steam on Windows x64. Estimated savings at 1024 px: 37.57 GB.">
   <defs>
-    <linearGradient id="shade">
-      <stop stop-color="#0d0e10"/>
-      <stop offset=".72" stop-color="#262529"/>
-      <stop offset="1" stop-color="#19181c"/>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0b0b0d"/>
+      <stop offset=".72" stop-color="#201f22"/>
+      <stop offset="1" stop-color="#362122"/>
     </linearGradient>
-    <pattern id="bars" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
-      <rect width="4" height="14" fill="#d8a66a" opacity=".2"/>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffe1a5"/>
+      <stop offset="1" stop-color="#9e6138"/>
+    </linearGradient>
+    <pattern id="steel-lines" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)">
+      <path d="M2 0v16" stroke="#f07461" stroke-opacity=".23" stroke-width="2"/>
     </pattern>
   </defs>
-  <rect width="1000" height="224" rx="12" fill="url(#shade)"/>
-  <path fill="url(#bars)" d="M950 0h50v224H820Z"/>
-  <path d="M46 50h74v46c0 26-17 43-37 53-20-10-37-27-37-53Z" fill="#2b2523" stroke="#d8a66a" stroke-width="3"/>
-  <path d="M83 70v47m-15-15 15 15 15-15" fill="none" stroke="#d8a66a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <g font-family="Segoe UI,Arial,sans-serif" fill="#f4f4f2">
-    <text x="147" y="86" font-size="40" font-weight="800" letter-spacing="-1">DARK AGES <tspan fill="#d8a66a">SPACE SAVER</tspan></text>
-    <text x="150" y="122" font-size="17" letter-spacing="1.7" fill="#c5c8cf">DOOM: THE DARK AGES · STEAM · WINDOWS x64</text>
-    <rect x="46" y="160" rx="4" width="124" height="28" fill="#d8a66a"/>
-    <text x="108" y="180" text-anchor="middle" font-weight="700" font-size="16" fill="#17181d">0.1 ALPHA</text>
-    <text x="191" y="180" font-size="16" fill="#c5c8cf">EN / RU · BUILD 27066359</text>
-    <path d="M682 44v134" stroke="#57545b"/>
-    <text x="718" y="69" font-weight="700" font-size="15" letter-spacing="1" fill="#c5c8cf">1024 px · ESTIMATE</text>
-    <text x="716" y="118" font-size="37" font-weight="700" fill="#74e3bc">−36.2%</text>
-    <text x="718" y="153" font-size="19">103.92 → 66.35 GB</text>
-    <text x="718" y="180" font-size="16" fill="#c5c8cf">Steam build 27066359</text>
+  <rect x=".5" y=".5" width="999" height="223" rx="12" fill="url(#steel)" stroke="#424044"/>
+  <path d="M942 1h46a11 11 0 0 1 11 11v200a11 11 0 0 1-11 11H804Z" fill="url(#steel-lines)"/>
+  <path d="M33 36h84l11 13v44c0 25-16 42-53 61-36-19-52-36-52-61V49Z" fill="#19191b" stroke="#5c4840" stroke-width="2"/>
+  <path d="M43 49h64l8 9v35c0 18-13 32-40 47-27-15-39-29-39-47V58Z" fill="#282427" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M54 80h42M60 87h30M75 68v39m-12-12 12 12 12-12" fill="none" stroke="url(#edge)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="152" y="55" fill="#dfb98b" font-size="15" font-weight="700" letter-spacing="2.3">DOOM: THE DARK AGES</text>
+    <text x="149" y="104" fill="#f7f4ee" font-size="38" font-weight="800" letter-spacing="-1">DARK AGES <tspan fill="#ff755e">SPACE SAVER</tspan></text>
+    <path d="M152 131h472" stroke="#4c4545"/>
+    <rect x="151" y="150" width="115" height="29" rx="4" fill="#f37963"/>
+    <text x="208.5" y="170" text-anchor="middle" fill="#171316" font-size="15" font-weight="800">0.1 ALPHA</text>
+    <text x="283" y="170" fill="#c9c4c5" font-size="15" letter-spacing=".45">STEAM · WINDOWS x64 · EN / RU</text>
+    <path d="M666 40v144" stroke="#585054"/>
+    <text x="701" y="65" fill="#dfb98b" font-size="13" font-weight="700" letter-spacing="1.2">1024 px · ESTIMATED SAVINGS</text>
+    <text x="697" y="124" fill="#81e7bc" font-size="52" font-weight="800" letter-spacing="-1">37.57 <tspan font-size="27">GB</tspan></text>
+    <text x="702" y="162" fill="#f4edeb" font-size="19">103.92 → 66.35 GB</text>
+    <text x="703" y="184" fill="#c9c4c5" font-size="13">Steam build 27066359</text>
   </g>
 </svg>

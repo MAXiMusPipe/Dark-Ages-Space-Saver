@@ -1,22 +1,24 @@
 ![Dark Ages Space Saver · 0.1 Alpha · Windows x64 · Steam](docs/header.svg)
 
-**English** · [Русский](README.ru.md) · [Prebuilt EXE](#exe) · [Presets](#modes) · [Restore](#restore) · [Build from source](#build)
+**English** · [Русский](README.ru.md)　|　[Windows EXE](#exe) · [Presets](#modes) · [Startup video](#startup-video) · [Restore](#restore) · [Build](#build)
 
 # Dark Ages Space Saver
 
-Free up disk space in DOOM: The Dark Ages by removing some of the largest texture mip levels. You can also shorten the startup video independently.
+[**Explore the source preview**](#build) · [Quick start (EN / RU)](tda/QuickStart.txt)
 
-*Developed by MAXiMusPipe with AI assistance from OpenAI Codex.*
-
-**0.1 Alpha** · **Windows x64** · Texture optimization requires a Steam installation.
-
-This repository contains a source preview. A public Windows download is pending the inclusion of redistributable UI artwork.
+Free up disk space in DOOM: The Dark Ages on Windows. Choose how much texture detail to keep and preview the savings before applying changes. Shortening the startup video is optional.
 
 > [!WARNING]
-> The app modifies game archives without keeping backups. Texture detail may decrease, and restoring the originals can require a large download and overwrite mods.
+> **The app modifies game archives without keeping backups.** Texture detail may decrease, and restoring the originals can require a large download and overwrite mods.
+
+![Illustrated Dark Ages Space Saver interface showing the 1024 px preset and an estimated 37.57 GB saved](docs/preview-en.svg)
+
+*Illustrated preview with estimates for Steam build 27066359.*
 
 <a id="exe"></a>
 ## 📦 Run the prebuilt EXE
+
+The Windows download is pending redistributable UI artwork. These steps apply if you already have the alpha package.
 
 1. Extract `DarkAgesSpaceSaver-0.1-alpha.zip` into its own folder if you already have the alpha package.
 2. Close the game and its launcher. Wait for Steam to finish any game update.
@@ -28,7 +30,13 @@ This repository contains a source preview. A public Windows download is pending 
 <a id="modes"></a>
 ## 🎛️ Choose a preset
 
-Try **2048 px** first to retain more texture detail. Choose **1024 px** to save more space. Click the active portrait again to clear the texture selection. To switch back from 1024 px to 2048 px after optimization, [restore the originals](#restore) first.
+| Goal | What to select |
+| --- | --- |
+| Keep more fine detail | Choose **2048 px**. |
+| Save more disk space | Choose **1024 px**. |
+| Shorten only the startup video | Click the active portrait again to clear the texture selection, then choose **Remove** under **Startup video**. |
+
+To switch back from 1024 px to 2048 px after optimization, [restore the originals](#restore) first.
 
 ### 💾 Estimated disk usage
 
@@ -75,4 +83,6 @@ One texture can have mip levels in multiple archives. The scanner uses a built-i
 
 [Scanner source](tda/Scanner.cs) · [Quick start (EN / RU)](tda/QuickStart.txt)
 
-Unofficial project unaffiliated with id Software or Bethesda.
+---
+
+Developed by MAXiMusPipe with AI assistance from OpenAI Codex. Unofficial project unaffiliated with id Software or Bethesda.
