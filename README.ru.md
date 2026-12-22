@@ -4,13 +4,13 @@
 
 # Dark Ages Space Saver
 
-[**⬇️ Скачать ZIP с исходниками**](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/archive/refs/heads/main.zip) · [Что нужно для сборки](#build)
+[**⬇️ Скачать ZIP для Windows x64**](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/releases/download/v0.1.0-alpha/DarkAgesSpaceSaver-0.1-alpha.zip) · [Страница выпуска](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/releases/tag/v0.1.0-alpha)
 
 Освободи место на диске в DOOM: The Dark Ages. Утилита показывает, сколько места можно выиграть за счёт детализации текстур. Заставку с логотипами можно сократить отдельно.
 
 *MAXiMusPipe разработал утилиту с помощью ИИ-ассистента OpenAI Codex.*
 
-**0.1 Alpha** включает профиль для Steam Build ID `27066359` на Windows x64. В открытой версии исходников пока нет графики для сборки. Готовый EXE ещё не опубликован.
+**0.1 Alpha** включает профиль для Steam Build ID `27066359` на Windows x64. Для запуска нужен .NET Framework 4.8 или новее. Для других сборок может потребоваться локальный анализ.
 
 > [!WARNING]
 > **Утилита меняет файлы игры без резервных копий.** Мелкие детали могут размыться, особенно при 1024 px. Для восстановления Steam может скачать десятки гигабайт и перезаписать другие моды.
@@ -22,9 +22,9 @@
 <a id="exe"></a>
 ## 🚀 Запуск готового EXE
 
-1. Если у тебя уже есть `DarkAgesSpaceSaver-0.1-alpha.zip`, распакуй его в отдельную папку. В архиве **Source code** лежат только [исходники](#build).
-2. Закрой DOOM: The Dark Ages и лаунчер. Дождись завершения загрузок игры в Steam.
-3. Запусти `DarkAgesSpaceSaver.exe`. Устанавливать программу, Python или .NET SDK не нужно. Язык переключается кнопкой **RU / EN**.
+1. Скачай [DarkAgesSpaceSaver-0.1-alpha.zip](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/releases/download/v0.1.0-alpha/DarkAgesSpaceSaver-0.1-alpha.zip). Архив **Source code** предназначен для [самостоятельной сборки](#build).
+2. Распакуй ZIP в отдельную папку. Закрой DOOM: The Dark Ages и лаунчер. Дождись завершения загрузок игры в Steam.
+3. Запусти `DarkAgesSpaceSaver.exe`. Устанавливать программу, Python или .NET SDK не нужно. Язык переключается кнопкой **RU / EN**. Кнопка **GitHub** открывает этот репозиторий в браузере по умолчанию.
 4. Проверь путь вверху окна. Если игра не нашлась, нажми **«Найти игру»** и выбери `DOOMTheDarkAges.exe` в папке игры.
 5. Нажми **«Проверить»** и дождись завершения проверки архивов. Если сборка или таблицы архивов изменились и подходящего кеша нет, утилита спросит разрешение на локальный анализ.
 6. Выбери [режим](#modes). Сверху увидишь прогноз экономии, снизу — сколько свободного места временно понадобится **на диске с игрой**. Нажми **«Оптимизировать»** и подтверди изменения. До завершения не запускай и не обновляй игру.
@@ -84,23 +84,15 @@
 <a id="build"></a>
 ## 🛠️ Сборка из Git
 
-> [!NOTE]
-> В публичной копии пока не хватает графики для сборки. Нужны PNG в `app/Art/`, а также `tda/shield.ico` и `tda/shield.png`.
-
-Понадобятся Windows x64, Git, PowerShell 7, .NET SDK 8 или новее и Windows .NET Framework. Скачай исходники в PowerShell.
+Понадобятся Windows x64, Git, PowerShell 7, .NET SDK 8 или новее и .NET Framework 4.8. В PowerShell выполни команды ниже. Они скачивают [исходники выпуска](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/tree/v0.1.0-alpha) по тегу v0.1.0-alpha. Ветка main может содержать более свежие изменения.
 
 ```powershell
-git -c core.autocrlf=false clone https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver.git DarkAgesSpaceSaver
+git -c core.autocrlf=false clone --branch v0.1.0-alpha https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver.git DarkAgesSpaceSaver
 Set-Location .\DarkAgesSpaceSaver
-```
-
-Когда графика будет на месте, запусти сборку из корня репозитория.
-
-```powershell
 pwsh -NoProfile -File .\tda\build.ps1
 ```
 
-Готовый файл — `dist\tda\DarkAgesSpaceSaver.exe`. Дальше следуй [инструкции с шага 2](#exe).
+Готовый файл — `dist\tda\DarkAgesSpaceSaver.exe`. Дальше следуй [инструкции с шага 2](#exe), пропустив распаковку.
 
 <details>
 <summary><strong>🔍 Как работает обработка</strong></summary>

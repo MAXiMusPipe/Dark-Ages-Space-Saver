@@ -4,13 +4,13 @@
 
 # Dark Ages Space Saver
 
-[**⬇️ Download source ZIP**](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/archive/refs/heads/main.zip) · [Build requirements](#build)
+[**⬇️ Download ZIP for Windows x64**](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/releases/download/v0.1.0-alpha/DarkAgesSpaceSaver-0.1-alpha.zip) · [Release notes](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/releases/tag/v0.1.0-alpha)
 
 Free up disk space in DOOM: The Dark Ages. Preview how much space you can save by reducing texture detail. You can also shorten the startup video independently.
 
 *Developed by MAXiMusPipe with AI assistance from OpenAI Codex.*
 
-**0.1 Alpha** includes a profile for Steam Build ID `27066359` on Windows x64. The public source preview lacks required UI artwork. A prebuilt EXE is not yet available for download.
+**0.1 Alpha** includes a profile for Steam Build ID `27066359` on Windows x64. The app requires .NET Framework 4.8 or later. Other builds may require a local analysis.
 
 > [!WARNING]
 > **The app modifies game files without keeping backups.** Fine details may look softer, especially at 1024 px. Restoring the originals through Steam may download tens of GB and overwrite other mods.
@@ -22,9 +22,9 @@ Free up disk space in DOOM: The Dark Ages. Preview how much space you can save b
 <a id="exe"></a>
 ## 🚀 Run the prebuilt EXE
 
-1. If you already have `DarkAgesSpaceSaver-0.1-alpha.zip`, extract it into its own folder. The **Source code** archive contains [source files](#build) only.
-2. Close DOOM: The Dark Ages and its launcher. Wait for Steam to finish any downloads for the game.
-3. Run `DarkAgesSpaceSaver.exe`. No installation, Python or .NET SDK is required. Use **RU / EN** to switch languages.
+1. Download [DarkAgesSpaceSaver-0.1-alpha.zip](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/releases/download/v0.1.0-alpha/DarkAgesSpaceSaver-0.1-alpha.zip). The **Source code** archive is for [building the app yourself](#build).
+2. Extract the ZIP into its own folder. Close DOOM: The Dark Ages and its launcher. Wait for Steam to finish any downloads for the game.
+3. Run `DarkAgesSpaceSaver.exe`. No installation, Python or .NET SDK is required. Use **RU / EN** to switch languages. The **GitHub** button opens this repository in your default browser.
 4. Check the path at the top of the window. If detection fails, click **Find game** and select `DOOMTheDarkAges.exe` in the game folder.
 5. Click **Verify** and wait for the archive checks to finish. If the build or archive tables have changed, the app asks before running a local analysis unless a matching cache exists.
 6. Choose a [preset](#modes). Review the estimated savings at the top and temporary space required **on the game drive** at the bottom. Click **Optimize** and confirm. Keep the game closed and avoid updates until processing finishes.
@@ -84,23 +84,15 @@ Without a Steam manifest, use **Find game** to select the EXE. Only video shorte
 <a id="build"></a>
 ## 🛠️ Build from Git
 
-> [!NOTE]
-> The public source preview is incomplete. Building a working EXE requires the UI PNGs in `app/Art/`, plus `tda/shield.ico` and `tda/shield.png`.
-
-Use Windows x64, Git, PowerShell 7, .NET SDK 8 or later and Windows .NET Framework. Clone the repository in PowerShell.
+You need Windows x64, Git, PowerShell 7, .NET SDK 8 or later and .NET Framework 4.8. Run the following commands in PowerShell to build the [release source](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/tree/v0.1.0-alpha) at tag v0.1.0-alpha. The main branch may contain newer changes.
 
 ```powershell
-git -c core.autocrlf=false clone https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver.git DarkAgesSpaceSaver
+git -c core.autocrlf=false clone --branch v0.1.0-alpha https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver.git DarkAgesSpaceSaver
 Set-Location .\DarkAgesSpaceSaver
-```
-
-Once the required artwork is in place, run the build from the repository root.
-
-```powershell
 pwsh -NoProfile -File .\tda\build.ps1
 ```
 
-The output is `dist\tda\DarkAgesSpaceSaver.exe`. Continue from [step 2](#exe).
+The output is `dist\tda\DarkAgesSpaceSaver.exe`. Continue from [step 2](#exe), skipping extraction.
 
 <details>
 <summary><strong>🔍 How processing works</strong></summary>
