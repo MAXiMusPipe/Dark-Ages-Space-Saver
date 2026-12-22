@@ -1,88 +1,116 @@
-![Dark Ages Space Saver · 0.1 Alpha · Windows x64 · Steam](docs/header.png)
+![Dark Ages Space Saver · 0.1 Alpha · Windows x64 · Steam](docs/header.svg)
 
-**English** · [Русский](README.ru.md)　|　[Quick start](#exe) · [Presets](#modes) · [Startup video](#startup-video) · [Restore](#restore) · [Build](#build)
+**English** · [Русский](README.ru.md)　|　[Prebuilt EXE](#exe) · [Presets](#modes) · [Restore](#restore) · [Build from Git](#build)
 
 # Dark Ages Space Saver
 
-Free up disk space in **DOOM: The Dark Ages** by reducing texture detail. On the test installation, the estimated savings were **19.18 GB at 2048 px** and **37.57 GB at 1024 px**. You can also shorten the startup video separately.
+[**⬇️ Download source ZIP**](https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver/archive/refs/heads/main.zip) · [Build requirements](#build)
 
-**0.1 Alpha** · [Browse the source](tda/) · [Quick start (EN / RU)](tda/QuickStart.txt)
+Free up disk space in DOOM: The Dark Ages. Preview how much space you can save by reducing texture detail. You can also shorten the startup video independently.
 
-This is a source preview. The Windows EXE is not available for download yet.
+*Developed by MAXiMusPipe with AI assistance from OpenAI Codex.*
+
+**0.1 Alpha** includes a profile for Steam Build ID `27066359` on Windows x64. The public source preview lacks required UI artwork. A prebuilt EXE is not yet available for download.
 
 > [!WARNING]
-> **The app replaces game archives without keeping backups.** Fine detail can look softer, especially at 1024 px. Restoring the originals through Steam may download tens of GB and overwrite mods.
+> **The app modifies game files without keeping backups.** Fine details may look softer, especially at 1024 px. Restoring the originals through Steam may download tens of GB and overwrite other mods.
 
-![Dark Ages Space Saver showing the 1024 px preset and an estimated 37.57 GB saved](docs/preview-en.png)
+![Dark Ages Space Saver showing estimated savings for the 1024 preset](docs/preview-en.png)
 
-*The screenshot uses sample data for Steam build 27066359.*
+*The screenshot uses sample data.*
 
 <a id="exe"></a>
 ## 🚀 Run the prebuilt EXE
 
-1. If you have the alpha package, extract `DarkAgesSpaceSaver-0.1-alpha.zip` into its own folder.
-2. Close the game and its launcher. Wait for Steam to finish any game update.
-3. Run `DarkAgesSpaceSaver.exe`. The prebuilt EXE uses Windows .NET Framework and requires no .NET SDK. Use **RU / EN** to switch languages.
-4. Check the detected game folder. If needed, click **Find game** and select `DOOMTheDarkAges.exe`.
-5. Click **Verify** to check the archive structure without changing game files. If the Steam build or archive tables differ from the built-in profile and there is no matching cache, the app asks before analyzing the local tables. If validation fails, optimization is unavailable.
-6. Choose a [preset](#modes) or the [startup video option](#startup-video). Review the estimated savings and temporary free space required on the game drive. Click **Optimize** and confirm. Keep the game closed until processing finishes.
+1. If you already have `DarkAgesSpaceSaver-0.1-alpha.zip`, extract it into its own folder. The **Source code** archive contains [source files](#build) only.
+2. Close DOOM: The Dark Ages and its launcher. Wait for Steam to finish any downloads for the game.
+3. Run `DarkAgesSpaceSaver.exe`. No installation, Python or .NET SDK is required. Use **RU / EN** to switch languages.
+4. Check the path at the top of the window. If detection fails, click **Find game** and select `DOOMTheDarkAges.exe` in the game folder.
+5. Click **Verify** and wait for the archive checks to finish. If the build or archive tables have changed, the app asks before running a local analysis unless a matching cache exists.
+6. Choose a [preset](#modes). Review the estimated savings at the top and temporary space required **on the game drive** at the bottom. Click **Optimize** and confirm. Keep the game closed and avoid updates until processing finishes.
+7. Check the menus and play a familiar level. Look at weapons and nearby surfaces to see how much detail has changed.
 
 <a id="modes"></a>
 ## 🎛️ Choose a preset
 
 | Goal | What to select |
-| --- | --- |
-| Keep more fine detail | Choose **2048 px**. |
-| Save more disk space | Choose **1024 px**. |
-| Shorten only the startup video | Click the active portrait again to clear the texture selection, then choose **Remove** under **Startup video**. |
+| :--- | :--- |
+| Keep more fine detail | Leave **2048 px** selected under **Texture compression**. This is the default. |
+| Save the most space | Choose **1024 px**. |
+| Skip the logos before the menu | Click **Remove** under **Startup video**. |
+| Shorten only the startup video | Click the active texture preset again to deselect it, then click **Remove**. |
 
-To switch back from 1024 px to 2048 px after optimization, [restore the originals](#restore) first.
+The limit applies to the longer edge of affected textures. The app removes levels of detail above that limit from the archives. To go from **1024 back to 2048**, [restore the originals](#restore) first.
 
-### 💾 Estimated disk usage
+### 📊 Example savings
 
-| Setting | Before | After | Saved |
-| --- | ---: | ---: | ---: |
-| 2048 px | 103.92 GB | 84.74 GB | **19.18 GB** |
-| 1024 px | 103.92 GB | 66.35 GB | **37.57 GB** |
+At 1024 px, the app estimated **37.57 GB** of savings on Steam build 27066359.
 
-Estimates are for Steam build **27066359**. Here 1 GB = 2³⁰ bytes. Actual savings depend on your installation. Texture optimization can reduce fine detail. The 1024 px setting was tested in-game with the original startup video.
+| Stage | Game folder size |
+| :--- | ---: |
+| Original installation | 103.92 GB |
+| Estimated size at 2048 px | 84.74 GB |
+| Estimated size at 1024 px | **66.35 GB** |
 
-<a id="startup-video"></a>
-## 🎬 Startup video
+The 1024 px preset was tested in-game with the original startup video. Estimates depend on your installation. Here 1 GB = 2³⁰ bytes.
 
-Select **Remove** under **Startup video**, then click **Optimize** and confirm. To shorten only the video, clear the texture selection first.
+<details>
+<summary><strong>🎬 How the startup video option works</strong></summary>
 
-The utility checks the original video's ID, size, and SHA-256. It replaces the video with one dark frame lasting 1/30 second while preserving its archive ID, saving about 26.17 MiB. The shortened video passed a decoder check. Game launch with it still needs testing.
+The app checks the original video's ID, size and SHA-256, then shortens it to one dark frame lasting 1/30 second. This preserves the archive entry and saves about 26.17 MiB. The shortened video passed a decoder check. Game launch with it still needs testing.
 
-If there is no Steam manifest, use **Find game** to select the EXE. In this case only video shortening is available, subject to the same checks.
+Without a Steam manifest, use **Find game** to select the EXE. Only video shortening is available in this case, subject to the same checks.
+
+</details>
 
 <a id="restore"></a>
-## ↩️ Restore the originals
+## ↩️ Restore the original files
 
-The utility replaces archives individually and keeps no backups. If optimization stops midway, some archives may already have changed.
+**Verify** checks the archive structure without changing game files. It does not restore files or verify every byte of texture data.
 
-Click **Restore via Steam** and confirm, or use **Properties → Installed Files → Verify integrity of game files** in Steam. Steam may redownload a large amount of data and overwrite mods. If an older alpha deleted the video entry and the game crashes, verify the files before trying again. This also restores the original textures. For installations without a Steam manifest, use your platform's file verification or reinstall the game.
+**Restore via Steam** asks Steam to verify the entire game. Close the game and launcher, click the button and confirm. Wait for Steam to finish downloading, then reopen the app. You can also start the check in Steam under **Properties → Installed Files → Verify integrity of game files**.
+
+<details>
+<summary><strong>🧰 Troubleshooting</strong></summary>
+
+- **Build or archive tables changed.** Approve the local analysis to check available options. The app caches matching table signatures for future scans. If validation fails, optimization is unavailable.
+- **Low disk space.** The app creates a temporary file for one archive at a time. Free up the amount shown at the bottom of the window on the game drive.
+- **Processing stopped.** Completed changes stay on disk. Click **Verify** to check the current installation.
+- **Missing textures or crashes.** Restore the originals via Steam. This also repairs the missing video entry if an earlier alpha deleted it.
+- **No Steam manifest.** Use your platform’s file verification or reinstall the game to restore the original video.
+
+</details>
 
 <a id="build"></a>
-## 🛠 Build from source
+## 🛠️ Build from Git
 
 > [!NOTE]
-> This source preview is missing the UI resources required for a working build. A complete source package must include the required PNGs in `app/Art/` and the app's `tda/shield.ico` and `tda/shield.png`.
+> The public source preview is incomplete. Building a working EXE requires the UI PNGs in `app/Art/`, plus `tda/shield.ico` and `tda/shield.png`.
 
-Use Windows x64, PowerShell 7, and the .NET SDK 8 or later. The script uses Windows .NET Framework assemblies under `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`. From the root of the complete source package, run the following command.
+Use Windows x64, Git, PowerShell 7, .NET SDK 8 or later and Windows .NET Framework. Clone the repository in PowerShell.
+
+```powershell
+git -c core.autocrlf=false clone https://github.com/MAXiMusPipe/Dark-Ages-Space-Saver.git DarkAgesSpaceSaver
+Set-Location .\DarkAgesSpaceSaver
+```
+
+Once the required artwork is in place, run the build from the repository root.
 
 ```powershell
 pwsh -NoProfile -File .\tda\build.ps1
 ```
 
-Find `DarkAgesSpaceSaver.exe` and `QuickStart.txt` in `dist/tda`. Once the build succeeds, continue from [step 2 of the launch instructions](#exe).
+The output is `dist\tda\DarkAgesSpaceSaver.exe`. Continue from [step 2](#exe).
 
-## 🔍 How it works
+<details>
+<summary><strong>🔍 How processing works</strong></summary>
 
-One texture can have mip levels in multiple archives. The scanner uses a built-in index for build 27066359 and can cache a local analysis for other builds. For those builds it selects only known stream IDs whose sizes match and whose smaller mip levels are present in related archives.
+One texture can have mip levels in multiple archives. The scanner checks archive tables against the built-in profile or cached signatures. It considers known stream IDs with matching sizes and checks that smaller mip levels are present in related archives.
 
-[Scanner source](tda/Scanner.cs) · [Quick start (EN / RU)](tda/QuickStart.txt)
+</details>
+
+[Scanner](tda/Scanner.cs) · [Source code](tda/) · [Profile](tda/index-v1-27066359.txt) · [Quick start EN / RU](tda/QuickStart.txt)
 
 ---
 
-Developed by MAXiMusPipe with AI assistance from OpenAI Codex. Unofficial project unaffiliated with id Software or Bethesda.
+Unofficial project unaffiliated with id Software or Bethesda. No DOOM: The Dark Ages game archives are included.
